@@ -130,9 +130,9 @@ function Composer({ preset, onRestart, onCreated }: { preset: Preset; onRestart:
       <h1 className={cn("font-semibold tracking-tight", open ? "mb-4 text-2xl" : "mb-6 text-center text-3xl")}>
         {open ? "New task" : "What needs to get done?"}
       </h1>
-      <div className="sheet relative overflow-hidden rounded-lg border border-line-strong bg-surface py-3 pl-14 pr-3 shadow-sm focus-within:border-brand">
+      <div className="rounded-lg border border-line-strong bg-surface p-3 shadow-sm focus-within:border-brand">
         <textarea ref={box} id={SENTENCE_ID} aria-label="Describe the task in a sentence" maxLength={MAX_SENTENCE} value={sentence}
-          className={cn("field-sizing-content block max-h-60 ruled w-full resize-none text-lg leading-8 outline-none! placeholder:text-[#7d78a0]", open ? "min-h-8" : "min-h-24")}
+          className={cn("field-sizing-content block max-h-60 w-full resize-none bg-transparent px-2 pt-1 text-lg leading-relaxed outline-none! placeholder:text-[#7d78a0]", open ? "min-h-10" : "min-h-20")}
           placeholder="ABC needs a claims check. Assign it to Sam, high priority, due Friday."
           onChange={(e) => setSentence(e.target.value)}
           onKeyDown={(e) => {
@@ -142,7 +142,7 @@ function Composer({ preset, onRestart, onCreated }: { preset: Preset; onRestart:
             draft();
           }} />
         <div className="mt-2 flex items-center justify-between gap-3">
-          <p role="status" className="text-sm text-muted">{working ? "Drafting…" : ""}</p>
+          <p role="status" className="px-2 text-sm text-muted">{working ? "Drafting…" : ""}</p>
           <button type="button" aria-label="Draft the task" onClick={draft} disabled={!canDraft}
             className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand text-white hover:bg-brand-dark disabled:bg-line disabled:text-muted">
             <PencilLine size={18} />

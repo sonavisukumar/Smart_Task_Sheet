@@ -3,7 +3,7 @@
 **Jot down work the way you'd write it on paper.** Type one sentence, and AI turns it into a task with a client, an owner, a
 priority and a due date.
 
-![New task page that looks like a ruled sheet, with a sentence typed in: ABC needs a claims check, assign it to Sam, high priority, due Friday](docs/screenshots/type-a-task.png)
+![New task page with a sentence typed in: ABC needs a claims check, assign it to Sam, high priority, due Friday](docs/screenshots/type-a-task.png)
 
 Every view of your team's work then updates right away.
 
