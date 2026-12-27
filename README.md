@@ -1,13 +1,9 @@
 # Smart Task Sheet
 
-A task app for a team lead who juggles many clients. Work comes in from every direction, gets assigned to a small team,
-and has to be tracked from both sides: what does each client need, and what is each person working on?
+**A team task manager that works like a notepad.** Type a sentence, and AI turns it into a task with a client, an owner, a
+priority and a due date. Every view of your team's work updates right away.
 
-You enter a task once, by form or by typing a sentence that AI turns into a draft. It then shows up in every view.
-
-![Dashboard with task counts, team workload and what needs attention](docs/screenshots/dashboard.png)
-
-All names and tasks in this repository are made up.
+![Dashboard showing task counts, team workload and what needs attention](docs/screenshots/dashboard.png)
 
 ## Why I built this
 
@@ -29,68 +25,92 @@ sides:
 
 ## What it does
 
-- **One task, many views.** All tasks, by client, by employee and a drag-and-drop board all read the same record, so a
-  change in one shows in the others right away.
-- **AI drafting.** Type "ABC needs a claims check, assign it to Sam, high priority, due Friday" and the form fills itself in.
-- **Dashboard.** Open, blocked and overdue work, upcoming deadlines, and how evenly work is spread across the team.
-- **Focus view.** Only what is late, due today or blocked, with one clear place to start. Designed to be ADHD-friendly.
-- **History and comments.** Every change to a task is recorded.
+- **Turns a sentence into a task.** Type "ABC needs a claims check, assign it to Sam, high priority, due Friday". The form
+  fills itself in, and you approve it with one click.
+- **Shows the whole team at a glance.** The dashboard covers open, blocked and overdue work, upcoming deadlines, and how
+  evenly work is spread.
+- **Gives every task four views.** See work as a list, by client, by employee or on a board. Drag a card to reassign it or
+  move it forward.
+- **Cuts the noise.** The Focus view shows only what is late, due today or blocked, with one clear place to start. It is
+  designed to be ADHD-friendly.
+- **Remembers what happened.** Each task keeps its updates and a full history of changes.
 
 | By employee | Focus |
 | --- | --- |
 | ![One column of tasks per employee](docs/screenshots/by-employee.png) | ![A single next task, then a short list](docs/screenshots/focus.png) |
 | **Board** | **Task details** |
-| ![Tasks in columns by status](docs/screenshots/board.png) | ![A task with its fields, comments and history](docs/screenshots/task-panel.png) |
+| ![Tasks in columns by status](docs/screenshots/board.png) | ![A task with its fields, updates and history](docs/screenshots/task-panel.png) |
 
-## How the AI part works
+## How it works
 
-1. The server sends Google Gemini the sentence, a short calendar, and the names of active clients and team members.
-2. Gemini must answer in a fixed format: title, client, person, priority, due date and notes.
-3. The app checks that answer against the real lists. If it can't match a client or person, it asks instead of guessing.
-4. The form opens filled in. **Nothing is saved until you choose Create task.**
+```mermaid
+flowchart LR
+  A[Your sentence] --> B[Gemini drafts the task]
+  B --> C[App matches the client and person]
+  C --> D[You review and save]
+  D --> E[(One task record)]
+  E --> F[Dashboard]
+  E --> G[By client]
+  E --> H[By employee]
+  E --> I[Board and Focus]
+```
 
-If the first model is slow or busy, the app tries a second one. If both fail, your sentence is kept and you can fill in
-the form yourself. The AI key stays on the server and never reaches the browser.
+The choices behind it:
+
+- **AI suggests, people decide.** A draft is only saved when you approve it. If the AI isn't sure which client or person you
+  mean, the app asks instead of guessing.
+- **One task, one record.** Views never keep their own copies, so they can't disagree. A change in one window shows up live
+  in the others.
+- **AI is a shortcut, not a dependency.** If the first model is slow or busy, a second one takes over. If both are, your
+  sentence is kept and the form still works by hand.
+- **Privacy is enforced in the database.** Row-level security keeps each account's workspace separate, and the AI key never
+  reaches the browser.
 
 ## Built with
 
 Next.js, React, TypeScript, Tailwind CSS, Radix UI, Supabase (Postgres, Auth, Realtime) and Google Gemini.
 
-I designed this app and built it with [Claude](https://claude.com/claude-code).
+I designed the product and built it with [Claude](https://claude.com/claude-code) as my coding partner.
+
+## What's next
+
+- A calendar view
+- AI summaries of open work for each client and team member
+- Insights into the types of work each person does best
+- Turning meeting notes and emails into tasks
 
 ## Run it yourself
 
-You need [Node.js](https://nodejs.org) 22.12 or newer and a free [Supabase](https://supabase.com) account.
+You need [Node.js](https://nodejs.org) 22.12 or newer, a free [Supabase](https://supabase.com) project and, for AI drafting, a
+free [Gemini API key](https://aistudio.google.com/api-keys).
 
-1. Create a Supabase project. In its SQL Editor, run `supabase/migrations/20261227000000_init.sql` once.
-2. In Supabase under Authentication > URL Configuration, set **Site URL** to `http://localhost:3000` and add
+1. In Supabase, open the SQL Editor and run `supabase/migrations/20261227000000_init.sql`.
+2. Under Authentication > URL Configuration, set the **Site URL** to `http://localhost:3000` and add
    `http://localhost:3000/**` to the redirect URLs.
-3. Copy `.env.example` to `.env.local` and fill in the project's URL and *publishable* key. Never use the *secret* key.
-4. In a terminal, in this folder:
+3. Copy `.env.example` to `.env.local` and fill in your project's URL, its publishable key and your Gemini key.
+4. Start the app:
 
    ```
    npm install
    npm run dev
    ```
 
-5. Open http://localhost:3000 and choose **Create an account**. Use the email address of your Supabase account, because
-   Supabase's built-in email only delivers to members of your organization. Open the confirmation email in the same browser.
-6. Choose **Load sample data** to look around. "Remove sample data" in the sidebar clears it later.
-7. In Supabase under Authentication, turn off new sign-ups, so nobody else can create an account.
+5. Open http://localhost:3000, create an account with the email you use for Supabase, and confirm it from your inbox. Choose
+   **Load sample data** to explore a ready-made team.
 
-**AI drafting is optional.** Get a free key from [Google AI Studio](https://aistudio.google.com/api-keys) and add it to
-`.env.local` as `GEMINI_API_KEY=your-key`. Git ignores that file.
+<details>
+<summary>Good to know</summary>
 
-## Privacy and access
+- Supabase's built-in email only reaches members of your Supabase organization. Connect your own email service to invite
+  others, or turn off new sign-ups to keep the app to yourself.
+- AI drafting sends Google your sentence and the names of your active clients and team members. On Gemini's free tier, Google
+  can use that to improve its products; the paid tier has different terms.
+- The app is made for managing work, not for storing patient records.
 
-- Only the signed-in owner can read or change a workspace. The database enforces this (row-level security), not just the
-  app. Team members don't sign in yet.
-- Change history is written by the database and can't be edited, though deleting a task removes its history too.
-- **Use sample data with AI drafting.** On Gemini's free tier, Google can use what you send to improve its products.
-- This is not set up for patient information (PHI). Supabase's Free plan also pauses after a week of low activity and has
-  no automatic backups.
+</details>
 
-## For developers
+<details>
+<summary>For developers</summary>
 
 | Command | What it does |
 | --- | --- |
@@ -104,3 +124,5 @@ You need [Node.js](https://nodejs.org) 22.12 or newer and a free [Supabase](http
 - `src/lib/tasks.ts`: filtering, sorting, grouping, overdue rules
 - `src/lib/draft.ts`, `src/app/api/draft/`: turning a sentence into a draft task; `src/lib/ai.ts`: the AI service
 - `src/components/`: screens' building blocks; `src/app/`: pages
+
+</details>
