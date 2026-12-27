@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f8f7ff;
+  --color-surface: #ffffff;
+  --color-hover: #f4f1ff;
+  --color-line: #e6e2f5;
+  --color-line-strong: #cdc6e6;
+  --color-ink: #2b2550;
+  --color-muted: #55507a;
+
+  --color-brand: #6941e0;
+  --color-brand-dark: #5631c4;
+  --color-brand-soft: #ebe5ff;
+  --color-brand-ink: #5b35d5;
+
+  --color-danger: #c0262d;
+  --color-danger-soft: #ffe3e1;
+
+  /* Task status, used by every pill, bar, card and column: strong, tint, text on the tint.
+     Only blocked is vivid. The others stay soft, so what needs someone is what stands out. */
+  --color-pending: #dba935;
+  --color-pending-soft: #fff8e3;
+  --color-pending-ink: #755400;
+  --color-in_progress: #7fa8e8;
+  --color-in_progress-soft: #eef4ff;
+  --color-in_progress-ink: #1d4fa3;
+  --color-blocked: #e0457b;
+  --color-blocked-soft: #ffe0ea;
+  --color-blocked-ink: #9c1f4f;
+  --color-completed: #7cc39c;
+  --color-completed-soft: #eaf8f0;
+  --color-completed-ink: #14633b;
+}
+
+:root {
+  color-scheme: light;
+}
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+button:not(:disabled),
+[role="menuitemradio"] {
+  cursor: pointer;
+}
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 350ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+}
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
+}
