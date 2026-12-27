@@ -4,6 +4,6 @@ export const Brand = () => (
       <rect width="32" height="32" rx="7" className="fill-brand" />
       <path d="M8 11h9M8 16h16M8 21h12" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
-    Team Tasks
+    Smart Task Sheet
   </p>
 );

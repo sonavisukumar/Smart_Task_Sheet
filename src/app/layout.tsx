@@ -6,7 +6,7 @@ import "./globals.css";
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Team Tasks", template: "%s · Team Tasks" },
+  title: { default: "Smart Task Sheet", template: "%s · Smart Task Sheet" },
   description: "Client and team task management",
 };
 

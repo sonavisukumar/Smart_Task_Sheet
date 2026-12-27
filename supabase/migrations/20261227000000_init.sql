@@ -1,4 +1,4 @@
--- Team Tasks: core schema.
+-- Smart Task Sheet: core schema.
 --
 -- A task is ONE row in public.tasks. Every view in the app (client, employee,
 -- board, dashboard) is a filter or grouping over that row; nothing is copied.

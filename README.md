@@ -1,4 +1,4 @@
-# Team Tasks
+# Smart Task Sheet
 
 A task app for a team lead who juggles many clients. Work comes in from every direction, gets assigned to a small team,
 and has to be tracked from both sides: what does each client need, and what is each person working on?
