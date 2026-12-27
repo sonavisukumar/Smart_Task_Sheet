@@ -3,9 +3,7 @@
 **Jot down work the way you'd write it on paper.** Type one sentence, and AI turns it into a task with a client, an owner, a
 priority and a due date.
 
-<p align="center">
-  <img src="docs/screenshots/type-a-task.png" width="600" alt="New task window with a sentence typed in: ABC needs a claims check, assign it to Sam, high priority, due Friday">
-</p>
+![New task page that looks like a ruled sheet, with a sentence typed in: ABC needs a claims check, assign it to Sam, high priority, due Friday](docs/screenshots/type-a-task.png)
 
 Every view of your team's work then updates right away.
 
@@ -31,8 +29,8 @@ sides:
 
 ## What it does
 
-- **Turns a sentence into a task.** Type "ABC needs a claims check, assign it to Sam, high priority, due Friday". The form
-  fills itself in, and you approve it with one click.
+- **Turns a sentence into a task.** Type "ABC needs a claims check, assign it to Sam, high priority, due Friday". The details
+  fill themselves in, and you approve them with one click. Then the sheet is blank again, ready for the next one.
 - **Shows the whole team at a glance.** The dashboard covers open, blocked and overdue work, upcoming deadlines, and how
   evenly work is spread.
 - **Gives every task four views.** See work as a list, by client, by employee or on a board. Drag a card to reassign it or

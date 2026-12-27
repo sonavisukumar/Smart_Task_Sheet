@@ -9,14 +9,12 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { FILTER_KEYS, focusTasks } from "@/lib/tasks";
 import { useUrlState } from "@/lib/url";
 import { Brand } from "./brand";
-import { useNewTask } from "./new-task";
 import { Button } from "./ui/basics";
 import { Confirm } from "./ui/dialog";
 
 export function Sidebar() {
   const path = usePathname();
   const { get } = useUrlState();
-  const newTask = useNewTask();
   const { clients, members, tasks, today, clearSampleData } = useStore();
   const hasSample = [...clients, ...members, ...tasks].some((row) => row.is_sample);
 
@@ -39,9 +37,10 @@ export function Sidebar() {
   return (
     <aside className="flex shrink-0 flex-col border-line bg-surface p-3 max-md:border-b md:sticky md:top-0 md:h-screen md:w-56 md:border-r">
       <div className="px-2 pb-4 pt-1.5"><Brand /></div>
-      <Button variant="primary" onClick={() => newTask()} className="mb-4 justify-start">
+      <Link href="/new" aria-current={path === "/new" ? "page" : undefined}
+        className={cn("mb-4 flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-white hover:bg-brand-dark", path === "/new" ? "bg-brand-dark" : "bg-brand")}>
         <Plus size={16} /> New task <kbd className="ml-auto font-sans text-xs text-white/75">N</kbd>
-      </Button>
+      </Link>
       <nav className="flex flex-col gap-0.5 max-md:flex-row max-md:overflow-x-auto max-md:[&>a]:shrink-0">
         {item("/focus", "Focus", Crosshair, path === "/focus", focusTasks(tasks, today).length)}
         {item("/", "Dashboard", LayoutDashboard, path === "/")}
