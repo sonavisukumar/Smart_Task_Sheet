@@ -51,7 +51,7 @@ sides:
 
 ```mermaid
 flowchart LR
-  A[Your sentence] --> B[Gemini drafts the task]
+  A[Your sentence] --> B[AI drafts the task]
   B --> C[App matches the client and person]
   C --> D[You review and save]
   D --> E[(One task record)]

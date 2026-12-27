@@ -95,7 +95,6 @@ function SentenceBox({ onDraft, onFail }: { onDraft: (draft: Draft) => void; onF
         }} />
       <div className="mt-2 flex items-start justify-between gap-3">
         <div role="status" className="text-sm">
-          {state === "idle" && <p className="text-muted">Goes to Google Gemini with your client and team names. Sample data only.</p>}
           {working && <p className="text-muted">Drafting…</p>}
           {typeof state === "object" && (
             <>
