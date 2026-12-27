@@ -1,7 +1,13 @@
 # Smart Task Sheet
 
-**A team task manager that works like a notepad.** Type a sentence, and AI turns it into a task with a client, an owner, a
-priority and a due date. Every view of your team's work updates right away.
+**Jot down work the way you'd write it on paper.** Type one sentence, and AI turns it into a task with a client, an owner, a
+priority and a due date.
+
+<p align="center">
+  <img src="docs/screenshots/type-a-task.png" width="600" alt="New task window with a sentence typed in: ABC needs a claims check, assign it to Sam, high priority, due Friday">
+</p>
+
+Every view of your team's work then updates right away.
 
 ![Dashboard showing task counts, team workload and what needs attention](docs/screenshots/dashboard.png)
 
