@@ -6,7 +6,7 @@ import { Dialog } from "./ui/dialog";
 
 type Values = { name: string; detail: string; is_active: boolean };
 
-/** Add or edit a client or a team member: a name, one detail, and active or not. */
+/** Add or edit a client or a team member: a name, one detail and active or not. */
 export function RecordDialog(props: {
   trigger: (open: () => void) => React.ReactNode;
   title: string;

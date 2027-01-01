@@ -19,7 +19,7 @@ describe("AI drafts", () => {
     expect(draft).toMatchObject({ client_id: null, assignee_id: null, due_date: null });
     expect(draft.questions).toHaveLength(3);
   });
-  it("doesn't ask about an owner or date nobody mentioned", () => {
+  it("does not ask about an owner or date nobody mentioned", () => {
     const draft = toDraft({ ...raw, person: null, person_said: null, due_date: null }, clients, members);
     expect(draft.questions).toEqual([]);
   });

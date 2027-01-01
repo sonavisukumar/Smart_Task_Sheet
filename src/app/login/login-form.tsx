@@ -14,7 +14,7 @@ export function LoginForm({ next, badLink }: { next: string; badLink: boolean })
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(badLink ? "That link has expired or was already used. Sign in, or request a new one." : "");
+  const [error, setError] = useState(badLink ? "That link has expired or was already used. Sign in or request a new one." : "");
   const [sent, setSent] = useState("");
 
   const switchTo = (m: Mode) => { setMode(m); setError(""); setSent(""); };
@@ -34,7 +34,7 @@ export function LoginForm({ next, badLink }: { next: string; badLink: boolean })
       const { data, error } = await auth.signUp({ email, password, options: { emailRedirectTo: callback } });
       if (error) setError(error.message);
       else if (data.session) return location.assign(next);
-      else setSent(`Check ${email} for a confirmation link, and open it in this browser.`);
+      else setSent(`Check ${email} for a confirmation link and open it in this browser.`);
     } else {
       const { error } = await auth.signInWithPassword({ email, password });
       if (!error) return location.assign(next);

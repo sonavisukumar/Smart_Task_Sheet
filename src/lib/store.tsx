@@ -66,7 +66,7 @@ const byName = <T extends { name: string }>(rows: T[]) => [...rows].sort((a, b) 
 function explain(error: PostgrestError): string {
   if (error.code === "23505") return "That name is already in use.";
   if (error.code === "23503") return "This is still linked to other records.";
-  if (/fetch|network/i.test(error.message)) return "Can't reach the database. Check your connection and try again.";
+  if (/fetch|network/i.test(error.message)) return "Cannot reach the database. Check your connection and try again.";
   return error.message;
 }
 const fail = (what: string, error: PostgrestError) => toast.error(what, { description: explain(error) });
@@ -216,7 +216,7 @@ export function StoreProvider({ children, fallback }: { children: React.ReactNod
       const finished = patch.status === "completed" && before.status !== "completed";
       if (finished) {
         const count = doneToday(latestTasks.current, toISODate(new Date())).length + 1;
-        toast(count === 1 ? "Done! First one today." : `Done! That's ${count} today.`, {
+        toast(count === 1 ? "Done! First one today." : `Done! That makes ${count} today.`, {
           id: `done-${id}`,
           description: before.title,
           icon: <DoneMark />,
@@ -291,13 +291,13 @@ export function StoreProvider({ children, fallback }: { children: React.ReactNod
     };
   }, [workspace, tasks, clients, members, today, actions]);
 
-  // The rule can't tell that `actions` only touches refs when an action is called.
+  // The rule cannot tell that `actions` only touches refs when an action is called.
    
   if (!store && loadError) {
     return (
       <div className="grid min-h-screen place-items-center p-6">
         <div className="max-w-md">
-          <h1 className="text-lg font-semibold">Can&apos;t load your workspace</h1>
+          <h1 className="text-lg font-semibold">Cannot load your workspace</h1>
           <p className="mt-2 text-sm text-muted">{loadError}</p>
           <p className="mt-2 text-sm text-muted">
             If this is a new setup, check that the database migration in <code>supabase/migrations</code> has been run.

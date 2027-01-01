@@ -65,7 +65,7 @@ create table public.tasks (
   updated_at   timestamptz not null default now(),
   unique (workspace_id, id),
   -- Composite keys: a task can only point at a client and a person in its own
-  -- workspace. No "on delete", so a client or person with tasks can't be removed.
+  -- workspace. No "on delete", so a client or person with tasks cannot be removed.
   foreign key (workspace_id, client_id) references public.clients (workspace_id, id),
   foreign key (workspace_id, assignee_id) references public.team_members (workspace_id, id)
 );

@@ -29,7 +29,7 @@ export default function MemberPage() {
       <PageHeader title={<>{member.name}{!member.is_active && <Tag>Inactive</Tag>}</>} sub={member.role}>
         <RecordDialog title="Edit team member" detailLabel="Role"
           initial={{ name: member.name, detail: member.role, is_active: member.is_active }}
-          inactiveHint="Inactive people keep their history but can't be given new tasks. Reassign their open tasks."
+          inactiveHint="Inactive people keep their history but cannot be given new tasks. Reassign their open tasks."
           onSave={(v) => updateMember(id, { name: v.name, role: v.detail, is_active: v.is_active })}
           trigger={(open) => <Button onClick={open}>Edit</Button>} />
         {member.is_active && (

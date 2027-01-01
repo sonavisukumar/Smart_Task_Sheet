@@ -8,12 +8,12 @@ import { supabaseServer } from "@/lib/supabase/server";
 const problem = (status: number, message: string) => Response.json({ message }, { status });
 
 const EXPLAIN: Record<AIFailure, string> = {
-  "no-key": "AI drafting isn't set up yet. Add your free Gemini key to .env.local. The README has the steps.",
-  "bad-key": "Google didn't accept the AI key in .env.local. Check that it was copied in full.",
-  busy: "The AI service is busy, or today's free limit is used up. Try again later, or fill in the form yourself.",
-  slow: "The AI service is taking too long right now. Try again in a minute, or fill in the form yourself.",
-  offline: "Can't reach the AI service. Check your connection and try again.",
-  "no-answer": "AI couldn't turn that into a task. Try wording it differently.",
+  "no-key": "AI drafting is not set up yet. Add your free Gemini key to .env.local. The README has the steps.",
+  "bad-key": "Google did not accept the AI key in .env.local. Check that it was copied in full.",
+  busy: "The AI service is busy or today's free limit is used up. Try again later or fill in the form yourself.",
+  slow: "The AI service is taking too long right now. Try again in a minute or fill in the form yourself.",
+  offline: "Cannot reach the AI service. Check your connection and try again.",
+  "no-answer": "AI could not turn that into a task. Try wording it differently.",
 };
 
 export async function POST(request: Request) {
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     db.from("clients").select("id, name").eq("is_active", true).order("name"),
     db.from("team_members").select("id, name").eq("is_active", true).order("name"),
   ]);
-  if (clients.error || members.error) return problem(502, "Can't read your clients and team right now.");
+  if (clients.error || members.error) return problem(502, "Cannot read your clients and team right now.");
 
   try {
     const answer = await askForJson(INSTRUCTIONS, describeRequest(sentence, body.today, clients.data, members.data), DRAFT_SCHEMA);

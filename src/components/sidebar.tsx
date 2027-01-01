@@ -57,7 +57,7 @@ export function Sidebar() {
         {hasSample && (
           <Confirm
             title="Remove sample data?"
-            body="This deletes every sample task, including any you edited, and the sample clients and people. Tasks you created stay, along with the client and person they belong to."
+            body="This deletes every sample task, including any you edited, plus the sample clients and people. Tasks you created stay, along with the client and person they belong to."
             action="Remove sample data"
             onConfirm={clearSampleData}
             trigger={<Button variant="ghost" className="w-full justify-start px-2.5 font-normal">Remove sample data</Button>}

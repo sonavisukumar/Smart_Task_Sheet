@@ -56,7 +56,7 @@ export default function TasksPage() {
         <Card>
           {active
             ? <Empty title="No tasks match these filters">Tick more boxes, change the search or choose Clear.</Empty>
-            : <Empty title="No tasks yet">Press N, or use New task, to record the first one.</Empty>}
+            : <Empty title="No tasks yet">Press N or use New task to record the first one.</Empty>}
         </Card>
       ) : <div className="space-y-4">{body()}</div>}
     </>

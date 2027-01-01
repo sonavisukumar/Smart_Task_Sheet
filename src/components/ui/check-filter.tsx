@@ -6,7 +6,7 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 import type { Option } from "./picker";
 
-/** A filter with one checkbox per option. Everything starts checked; untick what you don't want to see. */
+/** A filter with one checkbox per option. Everything starts checked; untick what you do not want to see. */
 export function CheckFilter({ label, plural, options, selected, onChange }: {
   label: string;
   plural: string;

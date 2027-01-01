@@ -92,10 +92,10 @@ function Editor({ task, onClose }: { task: Task; onClose: () => void }) {
       </dl>
 
       <h3 className="mb-1.5 mt-6 text-sm font-semibold">Description</h3>
-      <SavedText aria-label="Description" placeholder="What needs doing, and what done looks like"
+      <SavedText aria-label="Description" placeholder="What needs doing and what done looks like"
         value={task.description} onSave={(description) => save({ description })} />
       <h3 className="mb-1.5 mt-5 text-sm font-semibold">Notes</h3>
-      <SavedText aria-label="Notes" placeholder="Anything to remember. Don't include patient details."
+      <SavedText aria-label="Notes" placeholder="Anything to remember. Do not include patient details."
         value={task.notes} onSave={(notes) => save({ notes })} />
 
       <Feed task={task} />
@@ -117,7 +117,7 @@ function Feed({ task }: { task: Task }) {
       db.from("task_comments").select("*").eq("task_id", task.id),
       db.from("task_activity").select("*").eq("task_id", task.id),
     ]);
-    if (comments.error || activity.error) return toast.error("Can't load this task's history");
+    if (comments.error || activity.error) return toast.error("Cannot load this task's history");
     setItems([
       ...(comments.data as Comment[]).map((c) => ({ at: c.created_at, key: `c${c.id}`, comment: c })),
       ...(activity.data as Activity[]).map((a) => ({ at: a.created_at, key: `a${a.id}`, activity: a })),

@@ -56,7 +56,7 @@ export default function NewTaskPage() {
   );
 }
 
-/** Asks the server for a draft. Returns a message instead when that doesn't work. */
+/** Asks the server for a draft. Returns a message instead when that does not work. */
 async function requestDraft(sentence: string, today: string): Promise<Draft | string> {
   try {
     const res = await fetch("/api/draft", {
@@ -67,7 +67,7 @@ async function requestDraft(sentence: string, today: string): Promise<Draft | st
     const body = await res.json();
     return res.ok ? (body as Draft) : (body.message as string);
   } catch {
-    return "AI drafting didn't work this time. Try again.";
+    return "AI drafting did not work this time. Try again.";
   }
 }
 
@@ -76,7 +76,7 @@ const blank = (preset: Preset): Fields => ({
   status: preset.status ?? "pending", due_date: null, category: "", description: "", notes: "",
 });
 
-/** What a draft puts in the form. Anything the sentence didn't mention is left out. */
+/** What a draft puts in the form. Anything the sentence did not mention is left out. */
 function fromDraft({ title, client_id, assignee_id, priority, due_date, notes }: Draft): Partial<Fields> {
   const said = Object.entries({ title, client_id, assignee_id, priority, due_date, notes }).filter(([, value]) => value);
   return Object.fromEntries(said);
@@ -161,7 +161,7 @@ function Composer({ preset, onRestart, onCreated }: { preset: Preset; onRestart:
         <div className="rise mt-5">
           <div role="status" className="mb-4 space-y-1 text-sm font-medium empty:hidden">
             {result?.message && <p className="text-danger">{result.message}</p>}
-            {result?.draft && <p>Here&apos;s your draft. Check it, then create the task.</p>}
+            {result?.draft && <p>Here is your draft. Check it, then create the task.</p>}
             {result?.draft?.questions.map((q) => <p key={q} className="text-pending-ink">{q}</p>)}
           </div>
           <TaskForm task={task} busy={working} change={(edit) => setTask((now) => ({ ...now, ...edit }))} onRestart={onRestart}

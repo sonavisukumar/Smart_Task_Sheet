@@ -1,7 +1,7 @@
 # Smart Task Sheet
 
-**Jot down work the way you'd write it on paper.** Type one sentence, and AI turns it into a task with a client, an owner, a
-priority and a due date.
+**Jot down work the way you would write it on paper.** Type one sentence and AI turns it into a task with a client, an
+owner, a priority and a due date.
 
 ![New task page with a sentence typed in: ABC needs a claims check, assign it to Sam, high priority, due Friday](docs/screenshots/type-a-task.png)
 
@@ -11,27 +11,27 @@ Every view of your team's work then updates right away.
 
 ## Why I built this
 
-I'm a lead data analyst, and I wanted one place where I could focus and see everything my team is working on.
+I am a lead data analyst and I wanted one place where I could focus and see everything my team is working on.
 
-I'm a little old school. I've always kept my work items on a task sheet: checking it in the morning, or scribbling down
-something I suddenly remembered on my way to work. I didn't want another tool to maintain. I wanted my task sheet, but
+I am a little old school. I have always kept my work items on a task sheet: checking it in the morning or scribbling down
+something I suddenly remembered on my way to work. I did not want another tool to maintain. I wanted my task sheet, but
 one that keeps up with me and helps me manage my team.
 
-This app keeps that habit and makes it smarter. I type the same kind of sentence I would have written on paper, and AI
+This app keeps that habit and makes it smarter. I type the same kind of sentence I would have written on paper and AI
 turns it into a task for me to check and save.
 
-It's similar to a Jira Kanban board, but less cluttered and built around managing a team. I can look at the work from two
+It is similar to a Jira Kanban board but less cluttered and built around managing a team. I can look at the work from two
 sides:
 
-- **My team:** who is working on what, how the workload is spread, and what each person has completed. Over time, that
+- **My team:** who is working on what, how the workload is spread and what each person has completed. Over time, that
   helps me see where each person is strong and where I can support them to improve.
-- **My clients:** what each client is waiting for, what is stuck, and what needs to happen next to keep the work moving.
+- **My clients:** what each client is waiting for, what is stuck and what needs to happen next to keep the work moving.
 
 ## What it does
 
 - **Turns a sentence into a task.** Type "ABC needs a claims check, assign it to Sam, high priority, due Friday". The details
-  fill themselves in, and you approve them with one click. Then the sheet is blank again, ready for the next one.
-- **Shows the whole team at a glance.** The dashboard covers open, blocked and overdue work, upcoming deadlines, and how
+  fill themselves in and you approve them with one click. Then the sheet is blank again, ready for the next one.
+- **Shows the whole team at a glance.** The dashboard covers open, blocked and overdue work, upcoming deadlines and how
   evenly work is spread.
 - **Gives every task four views.** See work as a list, by client, by employee or on a board. Drag a card to reassign it or
   move it forward.
@@ -61,13 +61,13 @@ flowchart LR
 
 The choices behind it:
 
-- **AI suggests, people decide.** A draft is only saved when you approve it. If the AI isn't sure which client or person you
+- **AI suggests, people decide.** A draft is only saved when you approve it. If the AI is not sure which client or person you
   mean, the app asks instead of guessing.
-- **One task, one record.** Views never keep their own copies, so they can't disagree. A change in one window shows up live
+- **One task, one record.** Views never keep their own copies, so they cannot disagree. A change in one window shows up live
   in the others.
 - **AI is a shortcut, not a dependency.** If the first model is slow or busy, a second one takes over. If both are, your
   sentence is kept and the form still works by hand.
-- **Privacy is enforced in the database.** Row-level security keeps each account's workspace separate, and the AI key never
+- **Privacy is enforced in the database.** Row-level security keeps each account's workspace separate and the AI key never
   reaches the browser.
 
 ## Built with
@@ -76,7 +76,7 @@ Next.js, React, TypeScript, Tailwind CSS, Radix UI, Supabase (Postgres, Auth, Re
 
 I designed the product and built it with [Claude](https://claude.com/claude-code) as my coding partner.
 
-## What's next
+## What is next
 
 - A calendar view
 - AI summaries of open work for each client and team member
@@ -85,8 +85,8 @@ I designed the product and built it with [Claude](https://claude.com/claude-code
 
 ## Run it yourself
 
-You need [Node.js](https://nodejs.org) 22.12 or newer, a free [Supabase](https://supabase.com) project and, for AI drafting, a
-free [Gemini API key](https://aistudio.google.com/api-keys).
+You need [Node.js](https://nodejs.org) 22.12 or newer, a free [Supabase](https://supabase.com) project and a
+free [Gemini API key](https://aistudio.google.com/api-keys) for AI drafting.
 
 1. In Supabase, open the SQL Editor and run `supabase/migrations/20261227000000_init.sql`.
 2. Under Authentication > URL Configuration, set the **Site URL** to `http://localhost:3000` and add
@@ -99,14 +99,14 @@ free [Gemini API key](https://aistudio.google.com/api-keys).
    npm run dev
    ```
 
-5. Open http://localhost:3000, create an account with the email you use for Supabase, and confirm it from your inbox. Choose
+5. Open http://localhost:3000, create an account with the email you use for Supabase and confirm it from your inbox. Choose
    **Load sample data** to explore a ready-made team.
 
 <details>
 <summary>Good to know</summary>
 
 - Supabase's built-in email only reaches members of your Supabase organization. Connect your own email service to invite
-  others, or turn off new sign-ups to keep the app to yourself.
+  others or turn off new sign-ups to keep the app to yourself.
 - AI drafting sends Google your sentence and the names of your active clients and team members. On Gemini's free tier, Google
   can use that to improve its products; the paid tier has different terms.
 - The app is made for managing work, not for storing patient records.
@@ -124,7 +124,7 @@ free [Gemini API key](https://aistudio.google.com/api-keys).
 | `npm test` | Unit tests, plus database tests when `.env.local` points at a local Supabase (`npx supabase start`, needs Docker) |
 
 - `supabase/migrations/`: tables, access rules, history triggers, sample data
-- `src/lib/store.tsx`: the one task list every view shares, saving, and live updates
+- `src/lib/store.tsx`: the one task list every view shares, saving and live updates
 - `src/lib/tasks.ts`: filtering, sorting, grouping, overdue rules
 - `src/lib/draft.ts`, `src/app/api/draft/`: turning a sentence into a draft task; `src/lib/ai.ts`: the AI service
 - `src/components/`: screens' building blocks; `src/app/`: pages

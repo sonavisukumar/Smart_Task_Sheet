@@ -21,7 +21,7 @@ export default function ClientPage() {
       <PageHeader title={<>{client.name}{!client.is_active && <Tag>Inactive</Tag>}</>} sub={client.description}>
         <RecordDialog title="Edit client" detailLabel="Description" longDetail
           initial={{ name: client.name, detail: client.description, is_active: client.is_active }}
-          inactiveHint="Inactive clients keep their history but can't be chosen for new tasks."
+          inactiveHint="Inactive clients keep their history but cannot be chosen for new tasks."
           onSave={(v) => updateClient(id, { name: v.name, description: v.detail, is_active: v.is_active })}
           trigger={(open) => <Button onClick={open}>Edit</Button>} />
         {client.is_active && (

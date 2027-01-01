@@ -34,7 +34,7 @@ export async function askForJson(instructions: string, input: string, schema: ob
       if (!(error instanceof AIError)) throw error;
       failure = error;
       console.warn(`AI: ${model.name} failed: ${error.reason} (${error.message})`);
-      // Another model can't help with these.
+      // Another model cannot help with these.
       if (error.reason === "bad-key" || error.reason === "offline") break;
     }
   }

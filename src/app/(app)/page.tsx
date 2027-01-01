@@ -32,7 +32,7 @@ export default function Dashboard() {
       <Card className="mx-auto mt-16 max-w-lg p-8">
         <h1 className="text-xl font-semibold">Set up your workspace</h1>
         <p className="mt-2 text-sm text-muted">
-          Look around with fictional clients, people and tasks first, or start with your own. Sample data can be removed
+          Look around with fictional clients, people and tasks first or start with your own. Sample data can be removed
           at any time.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">

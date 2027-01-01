@@ -93,7 +93,7 @@ export function describeRequest(sentence: string, today: string, clients: Named[
   ].join("\n\n");
 }
 
-/** Checks the model's answer against the real clients and people. Anything that doesn't match is left empty. */
+/** Checks the model's answer against the real clients and people. Anything that does not match is left empty. */
 export function toDraft(raw: RawDraft, clients: Named[], members: Named[]): Draft {
   const find = (rows: Named[], name: string | null) =>
     rows.find((r) => r.name.toLowerCase() === name?.trim().toLowerCase())?.id ?? null;
@@ -106,7 +106,7 @@ export function toDraft(raw: RawDraft, clients: Named[], members: Named[]): Draf
     questions.push(raw.client_said ? `No single client matches "${raw.client_said}". Choose one.` : "Which client is this for?");
   }
   if (!assignee_id && raw.person_said) questions.push(`No single team member matches "${raw.person_said}". Choose one.`);
-  if (!due_date && raw.due_date) questions.push("The due date wasn't clear. Set it yourself.");
+  if (!due_date && raw.due_date) questions.push("The due date was not clear. Set it yourself.");
 
   return {
     title: raw.title.trim().slice(0, 300),
